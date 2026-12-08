@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kyros Lialios — Film, Cinematography &amp; Photography</title>
+  <meta name="description" content="Selected films, music videos, photography, and production work by Kyros Lialios." />
+
+  <!-- Google Fonts: Manrope (Latin + Greek) & EB Garamond (Latin + Greek) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       TOKENS & BASE
+       ========================================================================== */
+    :root {
+      --bg: #0c0d0c;
+      --surface: #131513;
+      --text: #f1eee8;
+      --muted: #9a968e;
+      --accent: #5b8c6a;
+      --accent-wash: rgba(91, 140, 106, 0.2);
+      --hairline: rgba(241, 238, 232, 0.12);
+      --wireframe: rgba(241, 238, 232, 0.16);
+
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+
+      --max-w: 1120px;
+      --section-gap: clamp(5.5rem, 11vw, 9.5rem);
+      --grid-gap: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img, video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4.5vw, 3.25rem);
+    }
+
+    /* ==========================================================================
+       1. HERO — SIDE-BY-SIDE INTRO + 3:2 HERO FRAME WITH OFFSET BOX
+       ========================================================================== */
+    .hero {
+      padding: clamp(3.5rem, 8vh, 6rem) 0 clamp(2.5rem, 6vh, 4.5rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: clamp(2.25rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .hero-head {
+      max-width: 720px;
+    }
+
+    .hero-name {
+      font-family: var(--font-sans);
+      font-size: clamp(2.4rem, 4.8vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .hero-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding: 0 16px 16px 0;
+    }
+
+    .hero-frame-wrap::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 0;
+      bottom: 0;
+      border: 2px solid var(--accent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-frame-wrap .media-box {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       PROJECT FLOW — ZERO BOXES, FLOATING DIRECTLY ON CANVAS
+       ========================================================================== */
+    .projects {
+      padding-top: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .project {
+      margin-bottom: var(--section-gap);
+    }
+
+    .project-head {
+      max-width: 680px;
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    .project-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 0.9rem;
+    }
+
+    .project-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    .project-meta {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .project-role {
+      margin-top: 0.45rem;
+      font-size: 0.94rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .project-desc {
+      margin-top: 0.6rem;
+      font-size: 0.97rem;
+      font-weight: 300;
+      color: var(--text);
+      opacity: 0.88;
+      max-width: 60ch;
+    }
+
+    .project-logline {
+      margin-top: 0.7rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.12rem, 1.8vw, 1.3rem);
+      line-height: 1.5;
+      color: var(--text);
+      opacity: 0.92;
+      max-width: 56ch;
+    }
+
+    /* Quiet inline links */
+    .inline-link {
+      display: inline-block;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--text);
+      border-bottom: 1px solid rgba(241, 238, 232, 0.28);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .inline-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .inline-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.9rem;
+      margin-top: 1.1rem;
+    }
+
+    .dot-sep {
+      color: var(--muted);
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       MEDIA CONTAINERS & WIREFRAME FALLBACK STATES (IMAGES + VIDEOS)
+       ========================================================================== */
+    .media-box {
+      position: relative;
+      width: 100%;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .media-box img,
+    .media-box video {
+      transition: transform 0.45s ease;
+    }
+
+    .is-clickable {
+      cursor: pointer;
+    }
+
+    .is-clickable:hover img,
+    .video-link:hover video {
+      transform: scale(1.015);
+    }
+
+    /* Wireframe state when a local image or video is missing */
+    .media-box.is-missing {
+      border: 1px dashed var(--wireframe);
+      background-color: var(--surface);
+    }
+
+    .media-box.is-missing img,
+    .media-box.is-missing video {
+      display: none;
+    }
+
+    .fallback-frame {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .fallback-file {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      word-break: break-all;
+      opacity: 0.9;
+    }
+
+    .fallback-ratio {
+      margin-top: 0.3rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       2. ΝΗΠΕΝΘΗ — YOUTUBE EMBED, EQUAL-HEIGHT STILLS & FEASIBILITY SAMPLE
+       ========================================================================== */
+    .trailer-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .trailer-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .trailer-below {
+      margin-top: 0.9rem;
+    }
+
+    .nipenthi-row-1 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--grid-gap);
+      margin-top: 2rem;
+    }
+
+    .nipenthi-row-2 {
+      display: grid;
+      grid-template-columns: 1.7778fr 1.5fr;
+      gap: var(--grid-gap);
+      margin-top: var(--grid-gap);
+    }
+
+    .sample-block {
+      margin-top: 2.5rem;
+    }
+
+    .sample-single {
+      max-width: 300px;
+    }
+
+    .sample-caption {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .sample-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       3. AQUATHENA — 9:16 LOOPING VIDEOS + 3-STILL EQUAL-HEIGHT ROW
+       ========================================================================== */
+    .reels-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.25rem;
+      align-items: flex-start;
+    }
+
+    .reel-item {
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .video-link {
+      position: relative;
+      display: block;
+    }
+
+    .video-hover-cue {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 1rem;
+      background: linear-gradient(to top, rgba(12, 13, 12, 0.65), rgba(12, 13, 12, 0) 42%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .video-hover-cue span {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .video-link:hover .video-hover-cue,
+    .video-link:focus-visible .video-hover-cue {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .video-hover-cue {
+        opacity: 0.9;
+      }
+    }
+
+    .reel-label {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .reel-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+      margin-top: 0.35rem;
+    }
+
+    .reel-links a {
+      font-size: 0.87rem;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(241, 238, 232, 0.2);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .reel-links a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .bigonia-block {
+      margin-top: 3.25rem;
+    }
+
+    .bigonia-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bigonia-note {
+      margin-top: 0.25rem;
+      margin-bottom: 1.1rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .bigonia-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1.5fr 1.7778fr;
+      gap: var(--grid-gap);
+    }
+
+    /* ==========================================================================
+       4. ASAT — PHOENIX UAV (2-COLUMN SPLIT: TEXT + 9:16 LOOPING VIDEO)
+       ========================================================================== */
+    .asat-split {
+      display: grid;
+      grid-template-columns: 1fr minmax(240px, 320px);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       5. ΑΣ ΜΗΝ ΞΗΜΕΡΩΝΕ ΠΟΤΕ — 4 EXACT-RATIO DEVELOPMENT SAMPLES
+       ========================================================================== */
+    .amxp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .amxp-portrait-row {
+      display: grid;
+      grid-template-columns: 0.6071fr 0.7065fr;
+      gap: var(--grid-gap);
+      max-width: 680px;
+    }
+
+    .sample-label {
+      margin-top: 0.55rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       6. PHOTOGRAPHY — 4 BALANCED, UNCROPPED, EQUAL-HEIGHT ROWS
+       ========================================================================== */
+    .photo-grid-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--grid-gap);
+    }
+
+    .photo-row-1 {
+      display: grid;
+      grid-template-columns: 1.7815fr 0.6673fr;
+      gap: var(--grid-gap);
+    }
+
+    .photo-row-2 {
+      display: grid;
+      grid-template-columns: 1.4988fr 0.6673fr;
+      gap: var(--grid-gap);
+    }
+
+    .photo-row-3 {
+      display: grid;
+      grid-template-columns: 0.6672fr 0.6672fr 0.8fr;
+      gap: var(--grid-gap);
+    }
+
+    .photo-row-4 {
+      display: grid;
+      grid-template-columns: 0.8fr 1.332fr;
+      gap: var(--grid-gap);
+    }
+
+    .photo-archive-link {
+      margin-top: 1.75rem;
+    }
+
+    /* ==========================================================================
+       7. FIELD ASSISTANT — QUIET TECHNICAL EPILOGUE
+       ========================================================================== */
+    .epilogue {
+      margin-top: clamp(4.5rem, 9vw, 7.5rem);
+      margin-bottom: clamp(4rem, 8vw, 6rem);
+      padding-top: clamp(2.5rem, 5vw, 3.75rem);
+      border-top: 1px solid var(--hairline);
+      max-width: 620px;
+    }
+
+    .epilogue-lead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .epilogue-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .epilogue-desc {
+      font-size: 0.94rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       8. MINIMAL FOOTER
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--hairline);
+      padding: 2rem 0 3.25rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-name {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-links a {
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       LIGHTBOX MODAL (HANDLES EXTREME WIDE & TALL ASPECT RATIOS CLEANLY)
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 11, 10, 0.96);
+      display: none;
+      flex-direction: column;
+      padding: 1.25rem clamp(1rem, 3vw, 2.5rem);
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-bottom: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .lb-close {
+      color: var(--text);
+      font-size: 0.92rem;
+      padding: 4px 8px;
+      transition: color 0.2s ease;
+    }
+
+    .lb-close:hover {
+      color: var(--accent);
+    }
+
+    .lb-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 0;
+    }
+
+    .lb-img {
+      max-width: 94vw;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .lb-missing {
+      display: none;
+      width: min(620px, 92vw);
+      aspect-ratio: 16 / 9;
+      background: var(--surface);
+      border: 1px dashed var(--wireframe);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+    }
+
+    .lb-missing.is-visible {
+      display: flex;
+    }
+
+    .lb-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .lb-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .lb-controls {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .lb-controls button:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE (STACK CLEANLY ON <= 680px WHILE PRESERVING NATIVE RATIOS)
+       ========================================================================== */
+    @media (max-width: 780px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .asat-split {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+
+      .asat-split .reel-item {
+        max-width: 300px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nipenthi-row-1,
+      .nipenthi-row-2,
+      .bigonia-row,
+      .amxp-portrait-row,
+      .photo-row-1,
+      .photo-row-2,
+      .photo-row-3,
+      .photo-row-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .reel-item,
+      .asat-split .reel-item,
+      .sample-single {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. HERO
+       ======================================================================== -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-head">
+        <h1 class="hero-name">Kyros Lialios</h1>
+        <p class="hero-sub">Filmmaker, cinematographer &amp; ECE graduate &mdash; selected works.</p>
+      </div>
+
+      <!-- EDIT HERE: Drop your 3:2 hero still at assets/hero-frame.jpg -->
+      <div class="hero-frame-wrap">
+        <div class="media-box is-clickable" style="aspect-ratio: 3 / 2;" data-lb-group="hero" data-caption="Kyros Lialios — Selected Frame">
+          <img src="assets/hero-frame.jpg" alt="Selected frame by Kyros Lialios" data-fallback="assets/hero-frame.jpg · 3:2" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="projects">
+    <div class="wrap">
+
+      <!-- ====================================================================
+           2. ΝΗΠΕΝΘΗ
+           ==================================================================== -->
+      <article class="project">
+        <div class="project-head">
+          <div class="project-title-row">
+            <h2 class="project-title">Νηπενθή</h2>
+            <span class="project-meta">2025</span>
+          </div>
+          <p class="project-role">Director &middot; Cinematographer &middot; Lead Editor</p>
+          <p class="project-desc">16-minute romantic drama short film.</p>
+        </div>
+
+        <!-- EDIT HERE: Replace REPLACE_WITH_YOUTUBE_ID with your 11-character YouTube Trailer ID -->
+        <div class="trailer-wrap">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/efb-dhQopxg?rel=0"
+            title="Νηπενθή — Official Trailer"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="trailer-below">
+          <!-- EDIT HERE: Paste your unlisted YouTube full film URL -->
+          <a href="https://www.youtube.com/watch?v=yKv2cp9ScsA" target="_blank" rel="noopener noreferrer" class="inline-link">
+            Watch Full Film (16 min) &#8599;
+          </a>
+        </div>
+
+        <!-- 4 Color-Graded Stills: 2 equal-height uncropped rows -->
+        <!-- EDIT HERE: Drop assets/nipenthi-still-01.jpg through 04.jpg -->
+        <div class="nipenthi-row-1">
+          <div class="media-box is-clickable" style="aspect-ratio: 16 / 9;" data-lb-group="nipenthi" data-caption="Νηπενθή (2025) — Still 01">
+            <img src="assets/nipenthi-still-01.jpg" alt="Νηπενθή color-graded still 01" loading="lazy" data-fallback="assets/nipenthi-still-01.jpg · 16:9" />
+          </div>
+          <div class="media-box is-clickable" style="aspect-ratio: 16 / 9;" data-lb-group="nipenthi" data-caption="Νηπενθή (2025) — Still 02">
+            <img src="assets/nipenthi-still-02.jpg" alt="Νηπενθή color-graded still 02" loading="lazy" data-fallback="assets/nipenthi-still-02.jpg · 16:9" />
+          </div>
+        </div>
+
+        <div class="nipenthi-row-2">
+          <div class="media-box is-clickable" style="aspect-ratio: 16 / 9;" data-lb-group="nipenthi" data-caption="Νηπενθή (2025) — Still 03">
+            <img src="assets/nipenthi-still-03.jpg" alt="Νηπενθή color-graded still 03" loading="lazy" data-fallback="assets/nipenthi-still-03.jpg · 16:9" />
+          </div>
+          <div class="media-box is-clickable" style="aspect-ratio: 3 / 2;" data-lb-group="nipenthi" data-caption="Νηπενθή (2025) — Still 04">
+            <img src="assets/nipenthi-still-04.jpg" alt="Νηπενθή color-graded still 04" loading="lazy" data-fallback="assets/nipenthi-still-04.jpg · 3:2" />
+          </div>
+        </div>
+
+        <!-- Technical Feasibility Study (Redacted Sample Image) -->
+        <!-- EDIT HERE: Drop assets/nipenthi-feasibility.jpg (1190x1683) -->
+        <div class="sample-block">
+          <div class="sample-single">
+            <div class="media-box is-clickable" style="aspect-ratio: 1190 / 1683;" data-lb-group="nipenthi-doc" data-caption="Νηπενθή — Technical Feasibility Study (Redacted sample)">
+              <img src="assets/nipenthi-feasibility.jpg" alt="Νηπενθή Technical Feasibility Study sample page" loading="lazy" data-fallback="assets/nipenthi-feasibility.jpg · 1190×1683" />
+            </div>
+            <p class="sample-caption">Technical Feasibility Study</p>
+            <p class="sample-sub">Redacted sample</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           3. AQUATHENA
+           ==================================================================== -->
+      <article class="project">
+        <div class="project-head">
+          <div class="project-title-row">
+            <h2 class="project-title">Aquathena</h2>
+            <span class="project-meta">2025&ndash;2026</span>
+          </div>
+          <p class="project-role">Cinematographer &amp; On-Set Technical Crew</p>
+        </div>
+
+        <!-- Two 9:16 looping muted .mp4 video clips -->
+        <div class="reels-row">
+          <!-- Item 1: Christmas Morning -->
+          <!-- EDIT HERE: Paste Instagram URL + drop assets/aquathena-christmas.mp4 -->
+          <div class="reel-item">
+            <a href="https://www.instagram.com/reels/DSrrtTxjBoR/" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Watch Christmas Morning on Instagram">
+              <div class="media-box" style="aspect-ratio: 9 / 16;">
+                <video src="assets/aquathena-christmas.mp4" autoplay muted loop playsinline preload="metadata" data-fallback="assets/aquathena-christmas.mp4 · 9:16"></video>
+                <span class="video-hover-cue" aria-hidden="true"><span>Watch on Instagram &#8599;</span></span>
+              </div>
+            </a>
+            <p class="reel-label">Christmas Morning</p>
+            <div class="reel-links">
+              <a href="https://www.instagram.com/reels/DSrrtTxjBoR/" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a>
+            </div>
+          </div>
+
+          <!-- Item 2: Pagoto Fystiki -->
+          <!-- EDIT HERE: Paste both Instagram URLs + drop assets/aquathena-pagoto.mp4 -->
+          <div class="reel-item">
+            <a href="https://www.instagram.com/reels/DZ19m8LpMdj/" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Watch Pagoto Fystiki on Instagram">
+              <div class="media-box" style="aspect-ratio: 9 / 16;">
+                <video src="assets/aquathena-pagoto.mp4" autoplay muted loop playsinline preload="metadata" data-fallback="assets/aquathena-pagoto.mp4 · 9:16"></video>
+                <span class="video-hover-cue" aria-hidden="true"><span>Watch on Instagram &#8599;</span></span>
+              </div>
+            </a>
+            <p class="reel-label">Pagoto Fystiki</p>
+            <div class="reel-links">
+              <a href="https://www.instagram.com/reels/DZ19m8LpMdj/" target="_blank" rel="noopener noreferrer">Instagram (Music Video) &#8599;</a>
+              <a href="https://www.instagram.com/reels/DZAXyzqSlUY/" target="_blank" rel="noopener noreferrer">Instagram (Live Presentation Coverage) &#8599;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Η ΜΠΙΓΚόΝΙΑ: 3 stills in a single balanced equal-height row -->
+        <!-- EDIT HERE: Drop assets/aquathena-bigonia-01.jpg (3:2), 02.jpg (3:2), 03.jpg (16:9) -->
+        <div class="bigonia-block">
+          <h3 class="bigonia-title">Η ΜΠΙΓΚόΝΙΑ</h3>
+          <p class="bigonia-note">Full video releasing 14/12 &mdash; come back then for the complete cut.</p>
+          <div class="bigonia-row">
+            <div class="media-box is-clickable" style="aspect-ratio: 3 / 2;" data-lb-group="bigonia" data-caption="Aquathena — Η ΜΠΙΓΚόΝΙΑ (Still 01)">
+              <img src="assets/aquathena-bigonia-01.jpg" alt="Η ΜΠΙΓΚόΝΙΑ still 01" loading="lazy" data-fallback="assets/aquathena-bigonia-01.jpg · 3:2" />
+            </div>
+            <div class="media-box is-clickable" style="aspect-ratio: 3 / 2;" data-lb-group="bigonia" data-caption="Aquathena — Η ΜΠΙΓΚόΝΙΑ (Still 02)">
+              <img src="assets/aquathena-bigonia-02.jpg" alt="Η ΜΠΙΓΚόΝΙΑ still 02" loading="lazy" data-fallback="assets/aquathena-bigonia-02.jpg · 3:2" />
+            </div>
+            <div class="media-box is-clickable" style="aspect-ratio: 16 / 9;" data-lb-group="bigonia" data-caption="Aquathena — Η ΜΠΙΓΚόΝΙΑ (Still 03)">
+              <img src="assets/aquathena-bigonia-03.jpg" alt="Η ΜΠΙΓΚόΝΙΑ still 03" loading="lazy" data-fallback="assets/aquathena-bigonia-03.jpg · 16:9" />
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           4. ASAT — PHOENIX UAV
+           ==================================================================== -->
+      <article class="project">
+        <div class="asat-split">
+          <div>
+            <div class="project-title-row">
+              <h2 class="project-title">ASAT &mdash; Phoenix UAV</h2>
+              <span class="project-meta">2026</span>
+            </div>
+            <p class="project-role">Color Grading &amp; Additional Editing</p>
+            <p class="project-desc">Color grading and additional editing for the Aristotle Space &amp; Aeronautics Team UAV showcase.</p>
+            <div class="inline-links-row">
+              <!-- EDIT HERE: Paste official ASAT Instagram URL -->
+              <a href="https://www.instagram.com/reels/DTTTr65DHy6/" target="_blank" rel="noopener noreferrer" class="inline-link">
+                Instagram &#8599;
+              </a>
+            </div>
+          </div>
+
+          <!-- EDIT HERE: Paste official ASAT Instagram URL + drop assets/asat-uav.mp4 -->
+          <div class="reel-item">
+            <a href="https://www.instagram.com/reels/DTTTr65DHy6/" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Watch ASAT Phoenix UAV on Instagram">
+              <div class="media-box" style="aspect-ratio: 9 / 16;">
+                <video src="assets/asat-uav.mp4" autoplay muted loop playsinline preload="metadata" data-fallback="assets/asat-uav.mp4 · 9:16"></video>
+                <span class="video-hover-cue" aria-hidden="true"><span>Watch on Instagram &#8599;</span></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           5. ΑΣ ΜΗΝ ΞΗΜΕΡΩΝΕ ΠΟΤΕ
+           ==================================================================== -->
+      <article class="project">
+        <div class="project-head">
+          <div class="project-title-row">
+            <h2 class="project-title">Ας μην ξημέρωνε ποτέ</h2>
+            <span class="project-meta">In Development (On Hold) &middot; 2026</span>
+          </div>
+          <p class="project-role">Writer &middot; Director &middot; Producer</p>
+          <p class="project-logline">
+            Three strangers miss the last bus out of Thessaloniki and wander the city until dawn.
+          </p>
+          <p class="project-desc">
+            Pre-production is complete and principal photography is currently on hold; selected development samples are shown below.
+          </p>
+        </div>
+
+        <!-- 4 exact-ratio sample images (Moodboard is .png; others are .jpg) -->
+        <!-- EDIT HERE: Drop assets/amxp-moodboard.png, amxp-callsheet.jpg, amxp-script-p1.jpg, amxp-dood.jpg -->
+        <div class="amxp-stack">
+          <!-- Row 1: Full-width Moodboard (.png) -->
+          <div>
+            <div class="media-box is-clickable" style="aspect-ratio: 4508 / 2524;" data-lb-group="amxp" data-caption="Ας μην ξημέρωνε ποτέ — Moodboard (Redacted sample)">
+              <img src="assets/amxp-moodboard.png" alt="Ας μην ξημέρωνε ποτέ moodboard sample" loading="lazy" data-fallback="assets/amxp-moodboard.png · 4508×2524" />
+            </div>
+            <p class="sample-label">Moodboard &mdash; Redacted sample</p>
+          </div>
+
+          <!-- Row 2: Equal-height Portrait Pair -->
+          <div class="amxp-portrait-row">
+            <div>
+              <div class="media-box is-clickable" style="aspect-ratio: 1224 / 2016;" data-lb-group="amxp" data-caption="Ας μην ξημέρωνε ποτέ — Call Sheet (Redacted sample)">
+                <img src="assets/amxp-callsheet.jpg" alt="Ας μην ξημέρωνε ποτέ call sheet sample" loading="lazy" data-fallback="assets/amxp-callsheet.jpg · 1224×2016" />
+              </div>
+              <p class="sample-label">Call Sheet &mdash; Redacted sample</p>
+            </div>
+            <div>
+              <div class="media-box is-clickable" style="aspect-ratio: 1189 / 1683;" data-lb-group="amxp" data-caption="Ας μην ξημέρωνε ποτέ — Screenplay, p. 1 (Redacted sample)">
+                <img src="assets/amxp-script-p1.jpg" alt="Ας μην ξημέρωνε ποτέ screenplay page 1 sample" loading="lazy" data-fallback="assets/amxp-script-p1.jpg · 1189×1683" />
+              </div>
+              <p class="sample-label">Screenplay, p. 1 &mdash; Redacted sample</p>
+            </div>
+          </div>
+
+          <!-- Row 3: Full-width Panoramic DOOD Schedule -->
+          <div>
+            <div class="media-box is-clickable" style="aspect-ratio: 1588 / 263;" data-lb-group="amxp" data-caption="Ας μην ξημέρωνε ποτέ — Day-Out-of-Days Schedule (Redacted sample)">
+              <img src="assets/amxp-dood.jpg" alt="Ας μην ξημέρωνε ποτέ Day-Out-of-Days schedule sample" loading="lazy" data-fallback="assets/amxp-dood.jpg · 1588×263" />
+            </div>
+            <p class="sample-label">Day-Out-of-Days Schedule &mdash; Redacted sample</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           6. PHOTOGRAPHY
+           ==================================================================== -->
+      <article class="project">
+        <div class="project-head">
+          <div class="project-title-row">
+            <h2 class="project-title">Photography</h2>
+          </div>
+          <p class="project-role">Portraits, landscapes &amp; product studies.</p>
+        </div>
+
+        <!-- 9 photos in 4 balanced, uncropped, equal-height justified rows -->
+        <!-- EDIT HERE: Drop assets/photo-01.jpg through photo-09.jpg -->
+        <div class="photo-grid-stack">
+          <!-- Row 1 -->
+          <div class="photo-row-1">
+            <div class="media-box is-clickable" style="aspect-ratio: 6000 / 3368;" data-lb-group="photos" data-caption="Photography — 01">
+              <img src="assets/photo-01.jpg" alt="Selected photograph 01" loading="lazy" data-fallback="assets/photo-01.jpg · 6000×3368" />
+            </div>
+            <div class="media-box is-clickable" style="aspect-ratio: 3804 / 5701;" data-lb-group="photos" data-caption="Photography — 02">
+              <img src="assets/photo-02.jpg" alt="Selected photograph 02" loading="lazy" data-fallback="assets/photo-02.jpg · 3804×5701" />
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="photo-row-2">
+            <div class="media-box is-clickable" style="aspect-ratio: 6016 / 4014;" data-lb-group="photos" data-caption="Photography — 03">
+              <img src="assets/photo-03.jpg" alt="Selected photograph 03" loading="lazy" data-fallback="assets/photo-03.jpg · 6016×4014" />
+            </div>
+            <div class="media-box is-clickable" style="aspect-ratio: 3177 / 4761;" data-lb-group="photos" data-caption="Photography — 04">
+              <img src="assets/photo-04.jpg" alt="Selected photograph 04" loading="lazy" data-fallback="assets/photo-04.jpg · 3177×4761" />
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="photo-row-3">
+            <div class="media-box is-clickable" style="aspect-ratio: 4014 / 6016;" data-lb-group="photos" data-caption="Photography — 05">
+              <img src="assets/photo-05.jpg" alt="Selected photograph 05" loading="lazy" data-fallback="assets/photo-05.jpg · 4014×6016" />
+            </div>
+            <div class="media-box is-clickable" style="aspect-ratio: 4014 / 6016;" data-lb-group="photos" data-caption="Photography — 06">
+              <img src="assets/photo-06.jpg" alt="Selected photograph 06" loading="lazy" data-fallback="assets/photo-06.jpg · 4014×6016" />
+            </div>
+            <div class="media-box is-clickable" style="aspect-ratio: 4000 / 5000;" data-lb-group="photos" data-caption="Photography — 07">
+              <img src="assets/photo-07.jpg" alt="Selected photograph 07" loading="lazy" data-fallback="assets/photo-07.jpg · 4000×5000" />
+            </div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="photo-row-4">
+            <div class="media-box is-clickable" style="aspect-ratio: 3796 / 4745;" data-lb-group="photos" data-caption="Photography — 08">
+              <img src="assets/photo-08.jpg" alt="Selected photograph 08" loading="lazy" data-fallback="assets/photo-08.jpg · 3796×4745" />
+            </div>
+            <div class="media-box is-clickable" style="aspect-ratio: 5328 / 4000;" data-lb-group="photos" data-caption="Photography — 09">
+              <img src="assets/photo-09.jpg" alt="Selected photograph 09" loading="lazy" data-fallback="assets/photo-09.jpg · 5328×4000" />
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-archive-link">
+          <!-- EDIT HERE: Paste your Google Drive photography folder URL -->
+          <a href="https://drive.google.com/drive/folders/1H5LQXgiRuXp0dfW5pAMkxe_tBlh9_Jda?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-link">
+            Full Photography Archive (Google Drive) &#8599;
+          </a>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           7. FIELD ASSISTANT (QUIET TECHNICAL EPILOGUE)
+           ==================================================================== -->
+      <aside class="epilogue" aria-label="Technical background">
+        <p class="epilogue-lead">For those with a technical interest &mdash;</p>
+        <h2 class="epilogue-title">Field Assistant</h2>
+        <p class="epilogue-desc">
+          My ECE diploma thesis: an offline Android tool for real-time framing and exposure guidance alongside automated speech audio processing.
+        </p>
+        <div class="inline-links-row">
+          <!-- EDIT HERE: Paste your AUTh Repository thesis URL -->
+          <a href="https://ikee.lib.auth.gr/record/377888/" target="_blank" rel="noopener noreferrer" class="inline-link">
+            Full Thesis (AUTh Repository) &#8599;
+          </a>
+          <span class="dot-sep" aria-hidden="true">&middot;</span>
+          <a href="https://github.com/Naks404/FieldAssistant" target="_blank" rel="noopener noreferrer" class="inline-link">
+            Source Code (GitHub) &#8599;
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       8. MINIMAL FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="footer-name">Kyros Lialios</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/kyriazis-lialios-360b00273/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span class="dot-sep" aria-hidden="true">&middot;</span>
+        <a href="https://github.com/Naks404" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       LIGHTBOX MODAL
+       ======================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <div class="lb-top">
+      <span id="lbCounter">1 / 1</span>
+      <button type="button" class="lb-close" id="lbClose">Close &times;</button>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <img src="" alt="" class="lb-img" id="lbImg" />
+      <div class="lb-missing" id="lbMissing">
+        <span class="fallback-file" id="lbMissingPath"></span>
+        <span class="fallback-ratio">Add file to assets/ to view full resolution</span>
+      </div>
+    </div>
+
+    <div class="lb-bottom">
+      <span class="lb-caption" id="lbCaption"></span>
+      <div class="lb-controls">
+        <button type="button" id="lbPrev">&larr; Prev</button>
+        <button type="button" id="lbNext">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MINIMAL VANILLA JS (Muted Video Autoplay, Missing Media Fallback, Lightbox)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Graceful Wireframe Fallback for Missing Images & Videos */
+      function markMissing(el) {
+        if (el.dataset.missing === 'true') return;
+        el.dataset.missing = 'true';
+
+        var box = el.closest('.media-box');
+        if (!box || box.classList.contains('is-missing')) return;
+        box.classList.add('is-missing');
+
+        var rawFallback = el.getAttribute('data-fallback') || el.getAttribute('src') || 'missing-file';
+        var parts = rawFallback.split('·');
+
+        var fb = document.createElement('div');
+        fb.className = 'fallback-frame';
+
+        var file = document.createElement('span');
+        file.className = 'fallback-file';
+        file.textContent = (parts[0] || '').trim();
+        fb.appendChild(file);
+
+        if (parts[1]) {
+          var ratio = document.createElement('span');
+          ratio.className = 'fallback-ratio';
+          ratio.textContent = parts[1].trim();
+          fb.appendChild(ratio);
+        }
+
+        box.appendChild(fb);
+      }
+
+      document.querySelectorAll('.media-box img').forEach(function (img) {
+        img.addEventListener('error', function () { markMissing(img); });
+        if (img.complete && img.naturalWidth === 0) markMissing(img);
+      });
+
+      /* 2. Looping Muted Video Setup + Missing Video Detection */
+      document.querySelectorAll('.media-box video').forEach(function (vid) {
+        vid.muted = true;
+        vid.defaultMuted = true;
+
+        vid.addEventListener('error', function () { markMissing(vid); });
+
+        if (vid.error || vid.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+          markMissing(vid);
+          return;
+        }
+
+        var playPromise = vid.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {
+            /* Autoplay blocked by browser power-saver; video stays muted & ready */
+          });
+        }
+      });
+
+      /* 3. Lightbox Modal */
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbMissing = document.getElementById('lbMissing');
+      var lbMissingPath = document.getElementById('lbMissingPath');
+      var lbCaption = document.getElementById('lbCaption');
+      var lbCounter = document.getElementById('lbCounter');
+      var lbClose = document.getElementById('lbClose');
+      var lbPrev = document.getElementById('lbPrev');
+      var lbNext = document.getElementById('lbNext');
+      var lbStage = document.getElementById('lbStage');
+
+      var groupItems = [];
+      var idx = 0;
+      var previousFocus = null;
+
+      function renderSlide() {
+        var el = groupItems[idx];
+        if (!el) return;
+        var img = el.querySelector('img');
+        var src = img ? img.getAttribute('src') : '';
+        var missing = !img || img.dataset.missing === 'true';
+
+        lbCaption.textContent = el.getAttribute('data-caption') || '';
+        lbCounter.textContent = (idx + 1) + ' / ' + groupItems.length;
+
+        if (missing) {
+          lbImg.style.display = 'none';
+          lbMissingPath.textContent = img ? (img.getAttribute('data-fallback') || src) : src;
+          lbMissing.classList.add('is-visible');
+        } else {
+          lbMissing.classList.remove('is-visible');
+          lbImg.style.display = 'block';
+          lbImg.src = src;
+          lbImg.alt = img.getAttribute('alt') || '';
+        }
+      }
+
+      function openLightbox(el) {
+        var group = el.getAttribute('data-lb-group');
+        groupItems = Array.prototype.slice.call(document.querySelectorAll('[data-lb-group="' + group + '"]'));
+        idx = Math.max(0, groupItems.indexOf(el));
+        previousFocus = document.activeElement;
+        renderSlide();
+        lb.classList.add('is-open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lb.classList.remove('is-open');
+        lb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+      }
+
+      function step(delta) {
+        if (!groupItems.length) return;
+        idx = (idx + delta + groupItems.length) % groupItems.length;
+        renderSlide();
+      }
+
+      document.querySelectorAll('[data-lb-group]').forEach(function (el) {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.addEventListener('click', function () { openLightbox(el); });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(el);
+          }
+        });
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', function () { step(-1); });
+      lbNext.addEventListener('click', function () { step(1); });
+
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+      });
+
+      var startX = 0;
+      lbStage.addEventListener('touchstart', function (e) {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      lbStage.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].screenX - startX;
+        if (Math.abs(dx) > 45) step(dx > 0 ? -1 : 1);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
